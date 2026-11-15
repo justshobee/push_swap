@@ -21,8 +21,7 @@ node    *crt_node(int data)
     return (ptr);
 }
 
-//Push top to the other stack (pa, pb)
-void    push(node **stack, int data)
+void    psh(node **stack, int data)
 {
     node    *ptr;
 
@@ -90,6 +89,30 @@ void    clear(node **stack)
         pop(stack);
 }
 
+
+//Push top to the other stack (pa, pb)
+void    push(node **src, node **dst)
+{
+    node    *next;
+    node    *tmp;
+
+    if (!dst || !src)
+        exit(1);
+    if (!*src)
+        return ;
+    next = (*src)->next;
+    if (!*dst)
+    {
+        *dst = *src;
+        (*src)->next = NULL;
+        *src = next;
+        return ;
+    }
+    tmp = *dst;
+    *dst = *src;
+    (*dst)->next = tmp;
+    *src = next;
+}
 //Swap top two (sa, sb, ss) => O(1)
 void    swap_stack(node **stack)
 {
@@ -148,21 +171,27 @@ void    rrot_one(node **stack)
 
 int main(int size, char **s)
 {
-    node    *stack;
+    node    *a;
+    node    *b;
     int     i;
 
-    stack = NULL;
+    a = NULL;
+    b = NULL;
     if (size < 2)
         return (0);
     i = 1;
     while (i < size)
     {
-        push(&stack, ft_atoi(s[i]));
+        psh(&a, ft_atoi(s[i]));
         i++;
     }
-    print(stack);
+    print(a);
     // swap_stack(&stack);
-    rot_one(&stack);
-    print(stack);
-    clear(&stack);
+    // rot_one(&a);
+    push(&a, &b);
+    push(&a, &b);
+    print(a);
+    print(b);
+    clear(&a);
+    clear(&b);
 }
