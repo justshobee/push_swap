@@ -2,11 +2,10 @@
 
 void    exit_error(t_stack *a, char **list)
 {
+    free_list(list);
     if (a->head)
         ft_stack_clear(a);
-    if (list)
-        free_list(list);
-    write(2, "Error\\n", 6);
+    write(2, "Error\n", 6);
     exit(1);
 }
 
@@ -80,26 +79,29 @@ int is_start_minus(char *s)
     return (0);
 }
 
-int check_flag(char *s)
+int check_flag(char *s, int *strategy, int *bench)
 {
     if (ft_strncmp(s, "adaptive", ft_strlen("adaptive") + 1) == 0)
-        return (SIMPLE);
+        strategy = SIMPLE;
     else if (ft_strncmp(s, "simple", ft_strlen("simple") + 1) == 0)
-        return (SIMPLE);
+        strategy = SIMPLE;
     else if (ft_strncmp(s, "medium", ft_strlen("medium") + 1) == 0)
-        return (MEDIUM);
+        strategy = MEDIUM;
     else if (ft_strncmp(s, "complex", ft_strlen("complex" + 1)) == 0)
-        return (COMPLEX);
+        strategy = COMPLEX;
     else if (ft_strncmp(s, "bench", ft_strlen("bench")) + 1 == 0)   
-        return (BENCH);
+        bench = BENCH;
     else
-        return (-1);
+        return (0);
+    return (1);
 }
 
 void    free_list(char **list)
 {
     int     i;
 
+    if (!list)
+        return ;    
     i = 0;
     while (list[i])
     {
@@ -165,11 +167,12 @@ int ft_atoi_safe(char *s, int *out)
         if (check_overflow(res, s[i] - '0', sign))
             return (0);
         res = res * 10 + (s[i++] - '0');
-    }*out = res * sign;
+    }
+    *out = res * sign;
     return (1);
 }
 
-void    take_token(t_stack *s, char **list, int *trategy, int *bench)
+void    take_token(t_stack *s, char **list, int *strategy, int *bench)
 {
     int i;
     long val;
@@ -179,23 +182,15 @@ void    take_token(t_stack *s, char **list, int *trategy, int *bench)
     {
         if (is_start_minus(list[i]))
         {
-            val = check_flag(list[i] + 2);
-            if (val == -1)
+            if (!check_flag(list[i] + 2, strategy, bench))
                 exit_error(s, list);
-            else if (val == 42)
-                *bench = 1;
-            else
-                *strategy = val;
         } else if (is_valid_int(list[i]))
         {
-            val = ft_atoi_safe(list[i]);
-            if (val < INT_MIN || val > INT_MAX)
-                exit_error(s, list);
-            if (stack_add_back(s, val) == 0)
+            if (!ft_atoi_safe(list[i], &val) || !stack_add_back(s, val))
                 exit_error(s, list);
         } else
             exit_error(s, list);
-            i++;
+        i++;
     }
     free_list(list);
 }
@@ -232,24 +227,21 @@ int     main(int size, char **args)
     if (size < 2)
         return (0);
     i = 1;
-    a.head = NULL;
-    a.tail = NULL;
-    a.size = 0;
-    b.head = NULL;
-    b.tail = NULL;
-    b.size = 0;
+    a.head = NULL; a.tail = NULL; a.size = 0;
+    b.head = NULL; b.tail = NULL; b.size = 0;
     strategy = ADAPTIVE;
+    bench = 0;
     while (i < size)
     {
         list = ft_split(args[i], ' ');
-        if (!list)
-            exit_error();
+        if (!list || !list[0])
+            exit_error(NULL, NULL);
         take_token(&a, list, &strategy, &bench);
         i++;
     }
     if (a.size == 0)
         return (0);
-    if (has_duplicates(&a) == 0)
+    if (has_duplicates(&a))
         exit_error(a, NULL);
     //parsing ok now lets move to next pipeline
 }
