@@ -97,7 +97,7 @@ int is_start_minus(char *s)
 int check_flag(char *s, int *strategy, int *bench)
 {
     if (ft_strncmp(s, "adaptive", ft_strlen("adaptive") + 1) == 0)
-        *strategy = SIMPLE;
+        *strategy = ADAPTIVE;
     else if (ft_strncmp(s, "simple", ft_strlen("simple") + 1) == 0)
         *strategy = SIMPLE;
     else if (ft_strncmp(s, "medium", ft_strlen("medium") + 1) == 0)
@@ -297,6 +297,16 @@ double  compute_disorder(t_stack *a)
     return (disorder);
 }
 
+void    adaptive_choice(double disorder, int *strategy)
+{
+    if (disorder < 0.2)
+        *strategy = SIMPLE;
+    else if (disorder >= 0.2 && disorder < 0.5)
+        *strategy = MEDIUM;
+    else if (disorder >= 0.5)
+        *strategy = COMPLEX;
+}
+
 void    print_test(t_stack *a, int strategy, int bench)
 {
     t_node  *ptr;
@@ -351,6 +361,8 @@ int     main(int size, char **args)
     if (is_sorted(&a))
         return (0);
     assign_indeces(&a);
+    if (strategy == ADAPTIVE)
+        adaptive_choice(compute_disorder(&a), &strategy);
     print_test(&a, strategy, bench);
     ft_stack_clear(&a);
     //parsing ok now lets move to next pipeline
