@@ -230,6 +230,49 @@ void    parse_args(t_stack *a, int size, char **args, int *strategy, int *bench)
     }    
 }
 
+int is_sorted(t_stack *a)
+{
+    t_node  *curr;
+    t_node  *next;
+
+    curr = a->head;
+    while (curr)
+    {
+        next = curr->next;
+        while (next)
+        {
+            if (curr->data > next->data)
+                return (0);
+            next = next->next;
+        }
+        curr = curr->next;
+    }
+    return (1);
+}
+
+void    assign_indeces(t_stack *a)
+{
+    int count;
+    t_node  *curr;
+    t_node  *tmp;
+
+    count = 0;
+    curr = a->head;
+    while (curr)
+    {
+        tmp = a->head;
+        count = 0;
+        while (tmp)
+        {
+            if (curr->data > tmp->data)
+                count++;
+            tmp = tmp->next;
+        }
+        curr->index = count;
+        curr = curr->next;
+    }
+}
+
 void    print_test(t_stack *a, int strategy, int bench)
 {
     t_node  *ptr;
@@ -240,13 +283,13 @@ void    print_test(t_stack *a, int strategy, int bench)
             return ;
     }
     ptr = a->head;
-    ft_printf("stack ==> [ ");
+    ft_printf("------------stack------------\n");
     while (ptr)
     {
-        ft_printf("%d ", ptr->data);
+        ft_printf("data = %d | index = %d\n", ptr->data, ptr->index);
         ptr = ptr->next;
     }
-    ft_printf("]\n");
+    ft_printf("------------stack------------\n");
     if (strategy == 0)
         ft_printf("strategy ==> ADAPTIVE\n");
     else if (strategy == 1)
@@ -262,6 +305,8 @@ void    print_test(t_stack *a, int strategy, int bench)
     else
         ft_printf("benchmark mode ==> false\n");
 }
+
+
 
 int     main(int size, char **args)
 {
@@ -281,8 +326,12 @@ int     main(int size, char **args)
         return (0);
     if (has_duplicates(&a))
         exit_error(&a, NULL);
+    if (is_sorted(&a))
+        return (0);
+    assign_indeces(&a);
     print_test(&a, strategy, bench);
     ft_stack_clear(&a);
     //parsing ok now lets move to next pipeline
+
     return (0);
 }
