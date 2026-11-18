@@ -1,5 +1,41 @@
 #include "push_swap.h"
 
+void	ft_stack_delone(t_stack *s)
+{
+    t_node  *next;
+
+    if (!s->head)
+        return ;
+    next = s->head->next;
+    free(s->head);
+    if (next)
+        next->prev = NULL;
+    s->head = next;
+    s->size--;
+}
+
+void	ft_stack_clear(t_stack *s)
+{
+    while (s->head)
+        ft_stack_delone(s);
+    s->tail = NULL;
+}
+
+void    free_list(char **list)
+{
+    int     i;
+
+    if (!list)
+        return ;    
+    i = 0;
+    while (list[i])
+    {
+        free(list[i]);
+        i++;
+    }
+    free(list);
+}
+
 void    exit_error(t_stack *a, char **list)
 {
     free_list(list);
@@ -39,27 +75,6 @@ void	ft_stack_add_front(t_stack *s, t_node *newlst)
     s->size++;
 }
 
-void	ft_stack_delone(t_stack *s)
-{
-    t_node  *next;
-
-    if (!s->head)
-        return ;
-    next = s->head->next;
-    free(s->head);
-    if (next)
-        next->prev = NULL;
-    s->head = next;
-    s->size--;
-}
-
-void	ft_stack_clear(t_stack *s)
-{
-    while (s->head)
-        ft_stack_delone(s);
-    s->tail = NULL;
-}
-
 int stack_add_back(t_stack *s, int val)
 {
     t_node  *tmp;
@@ -82,33 +97,18 @@ int is_start_minus(char *s)
 int check_flag(char *s, int *strategy, int *bench)
 {
     if (ft_strncmp(s, "adaptive", ft_strlen("adaptive") + 1) == 0)
-        strategy = SIMPLE;
+        *strategy = SIMPLE;
     else if (ft_strncmp(s, "simple", ft_strlen("simple") + 1) == 0)
-        strategy = SIMPLE;
+        *strategy = SIMPLE;
     else if (ft_strncmp(s, "medium", ft_strlen("medium") + 1) == 0)
-        strategy = MEDIUM;
-    else if (ft_strncmp(s, "complex", ft_strlen("complex" + 1)) == 0)
-        strategy = COMPLEX;
-    else if (ft_strncmp(s, "bench", ft_strlen("bench")) + 1 == 0)   
-        bench = BENCH;
+        *strategy = MEDIUM;
+    else if (ft_strncmp(s, "complex", ft_strlen("complex") + 1) == 0)
+        *strategy = COMPLEX;
+    else if (ft_strncmp(s, "bench", ft_strlen("bench") + 1) == 0)   
+        *bench = BENCH;
     else
         return (0);
     return (1);
-}
-
-void    free_list(char **list)
-{
-    int     i;
-
-    if (!list)
-        return ;    
-    i = 0;
-    while (list[i])
-    {
-        free(list[i]);
-        i++;
-    }
-    free(list);
 }
 
 int is_valid_int(char *s)
@@ -137,14 +137,13 @@ int check_overflow(long res, int digit, int sign)
     {
         if (res > (INT_MAX - digit) / 10)
             return (1);
-        return (0);
     }
     else
     {
-        if (-res < -(INT_MIN + digit) / 10)
+        if (-res < (INT_MIN + digit) / 10)
             return (1);
-        return (0);
     }
+    return (0);
 }
 
 int ft_atoi_safe(char *s, int *out)
@@ -155,7 +154,7 @@ int ft_atoi_safe(char *s, int *out)
 
     i = 0;
     res = 0;
-    sign =  1;
+    sign = 1;
     if (s[i] == '-' || s[i] == '+')
     {
         if (s[i] == '-')
@@ -165,17 +164,17 @@ int ft_atoi_safe(char *s, int *out)
     while (ft_isdigit(s[i]))
     {
         if (check_overflow(res, s[i] - '0', sign))
-            return (0);
+            return (1);
         res = res * 10 + (s[i++] - '0');
     }
     *out = res * sign;
-    return (1);
+    return (0);
 }
 
 void    take_token(t_stack *s, char **list, int *strategy, int *bench)
 {
     int i;
-    long val;
+    int val;
 
     i = 0;
     while (list[i])
@@ -186,7 +185,7 @@ void    take_token(t_stack *s, char **list, int *strategy, int *bench)
                 exit_error(s, list);
         } else if (is_valid_int(list[i]))
         {
-            if (!ft_atoi_safe(list[i], &val) || !stack_add_back(s, val))
+            if (ft_atoi_safe(list[i], &val) == 1 || !stack_add_back(s, val))
                 exit_error(s, list);
         } else
             exit_error(s, list);
@@ -215,7 +214,7 @@ int has_duplicates(t_stack *s)
     return (0);
 }
 
-void    parse_args(int size, char **args, int *strategy, int bench)
+void    parse_args(t_stack *a, int size, char **args, int *strategy, int *bench)
 {
     int     i;
     char    **list;
@@ -225,29 +224,65 @@ void    parse_args(int size, char **args, int *strategy, int bench)
     {
         list = ft_split(args[i], ' ');
         if (!list || !list[0])
-            exit_error(NULL, NULL);
-        take_token(&a, list, &strategy, &bench);
+            exit_error(a, list);
+        take_token(a, list, strategy, bench);
         i++;
     }    
+}
+
+void    print_test(t_stack *a, int strategy, int bench)
+{
+    t_node  *ptr;
+
+    if (!a->head)
+    {
+            ft_printf("The stack is empty!!\n");
+            return ;
+    }
+    ptr = a->head;
+    ft_printf("stack ==> [ ");
+    while (ptr)
+    {
+        ft_printf("%d ", ptr->data);
+        ptr = ptr->next;
+    }
+    ft_printf("]\n");
+    if (strategy == 0)
+        ft_printf("strategy ==> ADAPTIVE\n");
+    else if (strategy == 1)
+        ft_printf("strategy ==> SIMPLE\n");
+    else if (strategy == 2)
+        ft_printf("strategy ==> MEDIUM\n");
+    else if (strategy == 3)
+        ft_printf("strategy ==> COMPLEX\n");
+    else
+        ft_printf("strategy ==> none\n");
+    if (bench)
+        ft_printf("benchmark mode ==> true\n");
+    else
+        ft_printf("benchmark mode ==> false\n");
 }
 
 int     main(int size, char **args)
 {
     t_stack     a;
-    t_stack     b;
+    // t_stack     b;
     int     strategy;
     int     bench;
 
     if (size < 2)
         return (0);
     a.head = NULL; a.tail = NULL; a.size = 0;
-    b.head = NULL; b.tail = NULL; b.size = 0;
+    // b.head = NULL; b.tail = NULL; b.size = 0;
     strategy = ADAPTIVE;
     bench = 0;
-    parse_args(size, args, &strategy, &bench);
+    parse_args(&a, size, args, &strategy, &bench);
     if (a.size == 0)
         return (0);
     if (has_duplicates(&a))
-        exit_error(a, NULL);
+        exit_error(&a, NULL);
+    print_test(&a, strategy, bench);
+    ft_stack_clear(&a);
     //parsing ok now lets move to next pipeline
+    return (0);
 }
