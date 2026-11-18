@@ -273,6 +273,30 @@ void    assign_indeces(t_stack *a)
     }
 }
 
+double  compute_disorder(t_stack *a)
+{
+    t_node  *curr;
+    t_node  *next;
+    double disorder;
+    int mistakes;
+
+    curr = a->head;
+    mistakes = 0;
+    while (curr)
+    {
+        next = curr->next;
+        while (next)
+        {
+            if (curr->data > next->data)
+                mistakes++;
+            next = next->next;
+        }
+        curr = curr->next;
+    }
+    disorder = (double)mistakes / ((a->size * (a->size - 1)) / 2);
+    return (disorder);
+}
+
 void    print_test(t_stack *a, int strategy, int bench)
 {
     t_node  *ptr;
@@ -290,6 +314,7 @@ void    print_test(t_stack *a, int strategy, int bench)
         ptr = ptr->next;
     }
     ft_printf("------------stack------------\n");
+    printf("Discorder = %.2f", compute_disorder(a));
     if (strategy == 0)
         ft_printf("strategy ==> ADAPTIVE\n");
     else if (strategy == 1)
@@ -305,9 +330,6 @@ void    print_test(t_stack *a, int strategy, int bench)
     else
         ft_printf("benchmark mode ==> false\n");
 }
-
-
-
 int     main(int size, char **args)
 {
     t_stack     a;
