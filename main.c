@@ -3,7 +3,7 @@
 void    exit_error(t_stack *a, char **list)
 {
     free_list(list);
-    if (a->head)
+    if (a->head != NULL)
         ft_stack_clear(a);
     write(2, "Error\n", 6);
     exit(1);
@@ -215,22 +215,12 @@ int has_duplicates(t_stack *s)
     return (0);
 }
 
-int     main(int size, char **args)
+void    parse_args(int size, char **args, int *strategy, int bench)
 {
-    t_stack     a;
-    t_stack     b;
-    int     strategy;
-    int     bench;
     int     i;
     char    **list;
 
-    if (size < 2)
-        return (0);
     i = 1;
-    a.head = NULL; a.tail = NULL; a.size = 0;
-    b.head = NULL; b.tail = NULL; b.size = 0;
-    strategy = ADAPTIVE;
-    bench = 0;
     while (i < size)
     {
         list = ft_split(args[i], ' ');
@@ -238,7 +228,23 @@ int     main(int size, char **args)
             exit_error(NULL, NULL);
         take_token(&a, list, &strategy, &bench);
         i++;
-    }
+    }    
+}
+
+int     main(int size, char **args)
+{
+    t_stack     a;
+    t_stack     b;
+    int     strategy;
+    int     bench;
+
+    if (size < 2)
+        return (0);
+    a.head = NULL; a.tail = NULL; a.size = 0;
+    b.head = NULL; b.tail = NULL; b.size = 0;
+    strategy = ADAPTIVE;
+    bench = 0;
+    parse_args(size, args, &strategy, &bench);
     if (a.size == 0)
         return (0);
     if (has_duplicates(&a))
