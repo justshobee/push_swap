@@ -114,7 +114,7 @@ void    push(node **src, node **dst)
     *src = next;
 }
 //Swap top two (sa, sb, ss) => O(1)
-void    swap_stack(node **stack)
+void    swap(node **stack)
 {
     node    *next;
     node     *prev;
@@ -131,7 +131,7 @@ void    swap_stack(node **stack)
 }
 
 // Rotate top goes to bottom  (ra, rb, rr) => O(n)
-void    rot_one(node **stack)
+void    rotate(node **stack)
 {
     node    *ptr;
     node    *tmp;
@@ -150,7 +150,7 @@ void    rot_one(node **stack)
 }
 
 // Reverse rotate (bottom goes to top) rra, rrb, rrr => O(n)
-void    rrot_one(node **stack)
+void    reverse_rotate(node **stack)
 {
     node    *ptr;
     node    *tmp;
@@ -186,8 +186,8 @@ int main(int size, char **s)
         i++;
     }
     print(a);
-    // swap_stack(&stack);
-    // rot_one(&a);
+    // swap(&stack);
+    // rotate(&a);
     push(&a, &b);
     push(&a, &b);
     print(a);
