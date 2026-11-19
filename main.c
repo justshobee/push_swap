@@ -359,8 +359,6 @@ void    sort_stack(t_stack *a, t_stack *b, int strategy, t_state *state)
         complex_sort(a, b, state);
 }
 
-
-
 //just for testing and check what we get in the end
 void    print_test(t_stack *a, int strategy, int bench)
 {
@@ -420,7 +418,6 @@ int     main(int size, char **args)
         return (0);
     if (has_duplicates(&a))
         exit_error(&a, NULL);
-
     //here stack is ready to working on it and sort it
     assign_indeces(&a);
     disorder = (double)compute_disorder(&a);
