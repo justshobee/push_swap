@@ -323,14 +323,14 @@ void    complex_sort(t_stack *a, t_stack *b, t_state *state)
     ft_printf("Merge sort\n");
 }
 
-void    print_bench(int disorder, int strategy, t_state state, int adp_choice)
+void    print_bench(double disorder, int strategy, t_state st, int adp_choice)
 {
     ft_printf("[bench] disorder: %d%%\n", (int)(disorder * 100));
     if (strategy == SIMPLE)
         ft_printf("[bench] strategy: Simple / O(n^2)\n");
     else if (strategy == MEDIUM)
         ft_printf("[bench] strategy: Medium / O(n√n)\n");
-    else if (strategy == SIMPLE)
+    else if (strategy == COMPLEX)
         ft_printf("[bench] strategy: Complex / O(nlogn)\n");
     else if (strategy == ADAPTIVE)
     {
@@ -338,14 +338,20 @@ void    print_bench(int disorder, int strategy, t_state state, int adp_choice)
             ft_printf("[bench] strategy: Adaptive / O(n^2)\n");
         else if (adp_choice == MEDIUM)
             ft_printf("[bench] strategy: Adaptive / O(n√n)\n");
-        else if (adp_choice == SIMPLE)
+        else if (adp_choice == COMPLEX)
             ft_printf("[bench] strategy: Adaptive / O(nlogn)\n");
     }
+    ft_printf("[bench] total_ops: %d\n", st.total);
+    ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n", st.sa, st.sb, st.ss);
+    ft_printf("[bench] ra: %d rb: %d rr: %d ", st.ra, st.rb, st.rr);
+    ft_printf("rra: %d rrb: %d rrr: %d\n", st.rra, st.rrb, st.rrr);
 }
 
 void    sort_stack(t_stack *a, t_stack *b, int strategy, t_state *state)
 {
-    if (strategy == SIMPLE)
+    if (is_sorted(a))
+        return ;
+    else if (strategy == SIMPLE)
         simple_sort(a, b, state);
     else if (strategy == MEDIUM)
         medium_sort(a, b, state);
@@ -414,17 +420,21 @@ int     main(int size, char **args)
         return (0);
     if (has_duplicates(&a))
         exit_error(&a, NULL);
-    if (is_sorted(&a))
-        return (0);
+
     //here stack is ready to working on it and sort it
     assign_indeces(&a);
-    disorder = compute_disorder(&a);
+    disorder = (double)compute_disorder(&a);
     if (strategy == ADAPTIVE)
+    {
         adaptive_choice(disorder, &adp_choice);
+        sort_stack(&a, &b, adp_choice, &state);
+    }else
+        sort_stack(&a, &b, strategy, &state);
     //parsing ok now lets move to next pipeline
-    sort_stack(&a, &b, strategy, &state);
+    ft_printf("\n");
     if (bench)
         print_bench(disorder, strategy, state, adp_choice);
+    ft_printf("\n");
     print_test(&a, strategy, bench);
     ft_stack_clear(&a);
 
