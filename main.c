@@ -298,43 +298,60 @@ double  compute_disorder(t_stack *a)
     return (disorder);
 }
 
-void    adaptive_choice(double disorder, int *strategy)
+void    adaptive_choice(double disorder, int *adp_choice)
 {
     if (disorder < 0.2)
-        *strategy = SIMPLE;
+        *adp_choice = SIMPLE;
     else if (disorder >= 0.2 && disorder < 0.5)
-        *strategy = MEDIUM;
+        *adp_choice = MEDIUM;
     else if (disorder >= 0.5)
-        *strategy = COMPLEX;
+        *adp_choice = COMPLEX;
 }
 
 // from here you can put the function of sorting
 
-void    sort_stack(t_stack *a, t_stack *b, int strategy, t_state)
+void    simple_sort(t_stack *a, t_stack *b, t_state *state)
 {
-    if (strategy == SIMPLE)
-        simple_sort(t_stack *a, t_stack *b, t_state *state);
-    else if (strategy == MEDIUM)
-        medium_sort(t_stack *a, t_stack *b, t_state *state);
-    else if (strategy == COMPLEX)
-        complex_sort(t_stack *a, t_stack *b, t_state *state);
+    ft_printf("Bubble sort\n");
+}
+void    medium_sort(t_stack *a, t_stack *b, t_state *state)
+{
+    ft_printf("Chunk or backet sort\n");
+}
+void    complex_sort(t_stack *a, t_stack *b, t_state *state)
+{
+    ft_printf("Merge sort\n");
 }
 
+void    print_bench(int disorder, int strategy, t_state state, int adp_choice)
+{
+    ft_printf("[bench] disorder: %d%%\n", (int)(disorder * 100));
+    if (strategy == SIMPLE)
+        ft_printf("[bench] strategy: Simple / O(n^2)\n");
+    else if (strategy == MEDIUM)
+        ft_printf("[bench] strategy: Medium / O(n√n)\n");
+    else if (strategy == SIMPLE)
+        ft_printf("[bench] strategy: Complex / O(nlogn)\n");
+    else if (strategy == ADAPTIVE)
+    {
+        if (adp_choice == SIMPLE)
+            ft_printf("[bench] strategy: Adaptive / O(n^2)\n");
+        else if (adp_choice == MEDIUM)
+            ft_printf("[bench] strategy: Adaptive / O(n√n)\n");
+        else if (adp_choice == SIMPLE)
+            ft_printf("[bench] strategy: Adaptive / O(nlogn)\n");
+    }
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+void    sort_stack(t_stack *a, t_stack *b, int strategy, t_state *state)
+{
+    if (strategy == SIMPLE)
+        simple_sort(a, b, state);
+    else if (strategy == MEDIUM)
+        medium_sort(a, b, state);
+    else if (strategy == COMPLEX)
+        complex_sort(a, b, state);
+}
 
 
 
@@ -377,15 +394,18 @@ void    print_test(t_stack *a, int strategy, int bench)
 int     main(int size, char **args)
 {
     t_stack     a;
-    // t_stack     b;
+    t_stack     b;
     int     strategy;
     int     bench;
+    double  disorder;
+    int     adp_choice;
     t_state state;
 
     if (size < 2)
         return (0);
     a.head = NULL; a.tail = NULL; a.size = 0;
-    // b.head = NULL; b.tail = NULL; b.size = 0;
+    b.head = NULL; b.tail = NULL; b.size = 0;
+
     strategy = ADAPTIVE;
     bench = 0;
     ft_bzero(&state, sizeof(t_state));
@@ -396,10 +416,15 @@ int     main(int size, char **args)
         exit_error(&a, NULL);
     if (is_sorted(&a))
         return (0);
+    //here stack is ready to working on it and sort it
     assign_indeces(&a);
+    disorder = compute_disorder(&a);
     if (strategy == ADAPTIVE)
-        adaptive_choice(compute_disorder(&a), &strategy);
+        adaptive_choice(disorder, &adp_choice);
     //parsing ok now lets move to next pipeline
+    sort_stack(&a, &b, strategy, &state);
+    if (bench)
+        print_bench(disorder, strategy, state, adp_choice);
     print_test(&a, strategy, bench);
     ft_stack_clear(&a);
 
