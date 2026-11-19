@@ -56,13 +56,14 @@ t_node	*ft_node_new(int data)
 	tmp->data = data;
 	tmp->next = NULL;
 	tmp->prev = NULL;
+    tmp->index = 0;
 	return (tmp);
 }
 
-void	ft_stack_add_front(t_stack *s, t_node *newlst)
+void	ft_stack_add_back(t_stack *s, t_node *newlst)
 {
 
-    if (s->head == NULL)
+    if (!s->head)
     {
         s->head = newlst;
         s->tail = newlst;
@@ -75,14 +76,14 @@ void	ft_stack_add_front(t_stack *s, t_node *newlst)
     s->size++;
 }
 
-int stack_add_back(t_stack *s, int val)
+int ft_check_node_new(t_stack *s, int val)
 {
     t_node  *tmp;
 
     tmp = ft_node_new(val);
     if (!tmp)
         return (0);
-    ft_stack_add_front(s, tmp);
+    ft_stack_add_back(s, tmp);
     return (1);
 }
 
@@ -185,7 +186,7 @@ void    take_token(t_stack *s, char **list, int *strategy, int *bench)
                 exit_error(s, list);
         } else if (is_valid_int(list[i]))
         {
-            if (ft_atoi_safe(list[i], &val) == 1 || !stack_add_back(s, val))
+            if (ft_atoi_safe(list[i], &val) == 1 || !ft_check_node_new(s, val))
                 exit_error(s, list);
         } else
             exit_error(s, list);
@@ -307,9 +308,41 @@ void    adaptive_choice(double disorder, int *strategy)
         *strategy = COMPLEX;
 }
 
+// from here you can put the function of sorting
+
+void    sort_stack(t_stack *a, t_stack *b, int strategy, t_state)
+{
+    if (strategy == SIMPLE)
+        simple_sort(t_stack *a, t_stack *b, t_state *state);
+    else if (strategy == MEDIUM)
+        medium_sort(t_stack *a, t_stack *b, t_state *state);
+    else if (strategy == COMPLEX)
+        complex_sort(t_stack *a, t_stack *b, t_state *state);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//just for testing and check what we get in the end
 void    print_test(t_stack *a, int strategy, int bench)
 {
     t_node  *ptr;
+    double  disorder;
 
     if (!a->head)
     {
@@ -324,7 +357,8 @@ void    print_test(t_stack *a, int strategy, int bench)
         ptr = ptr->next;
     }
     ft_printf("------------stack------------\n");
-    printf("Discorder = %.2f", compute_disorder(a));
+    disorder = compute_disorder(a);
+    printf("Discorder (%.2f) ==> %d%%\n", disorder, (int)(disorder * 100));
     if (strategy == 0)
         ft_printf("strategy ==> ADAPTIVE\n");
     else if (strategy == 1)
@@ -346,6 +380,7 @@ int     main(int size, char **args)
     // t_stack     b;
     int     strategy;
     int     bench;
+    t_state state;
 
     if (size < 2)
         return (0);
@@ -353,6 +388,7 @@ int     main(int size, char **args)
     // b.head = NULL; b.tail = NULL; b.size = 0;
     strategy = ADAPTIVE;
     bench = 0;
+    ft_bzero(&state, sizeof(t_state));
     parse_args(&a, size, args, &strategy, &bench);
     if (a.size == 0)
         return (0);
@@ -363,9 +399,9 @@ int     main(int size, char **args)
     assign_indeces(&a);
     if (strategy == ADAPTIVE)
         adaptive_choice(compute_disorder(&a), &strategy);
+    //parsing ok now lets move to next pipeline
     print_test(&a, strategy, bench);
     ft_stack_clear(&a);
-    //parsing ok now lets move to next pipeline
 
     return (0);
 }
