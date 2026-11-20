@@ -6,13 +6,13 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:24:34 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/20 08:24:50 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/20 16:02:01 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void    finish_parsing(t_stack *a, t_stack *b, int *strategy, int *bench)
+void	finish_parsing(t_stack *a, t_stack *b, int *strategy, int *bench)
 {
     double  disorder;
     int     adp_choice;
@@ -29,7 +29,7 @@ void    finish_parsing(t_stack *a, t_stack *b, int *strategy, int *bench)
         sort_stack(a, b, adp_choice, &state);
     }else
         sort_stack(a, b, *strategy, &state);
-    ft_printf("\n");
+    ft_printf("\n\n");
     if (*bench)
         print_bench(disorder, *strategy, &state, adp_choice);
 }
@@ -56,8 +56,8 @@ int     main(int size, char **args)
     if (a.size == 0)
         return (0);
     finish_parsing(&a, &b, &strategy, &bench);
-    ft_printf("\n");
-    print_test(&a, strategy, bench);
+    // ft_printf("\n");
+    // print_test(&a, strategy, bench);
     ft_stack_clear(&a);
     return (0);
 }

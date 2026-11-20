@@ -6,9 +6,10 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 13:49:27 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/16 13:49:29 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/20 15:59:08 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
@@ -16,6 +17,7 @@
 # include <stdlib.h>
 # include <limits.h>
 # include "libft.h"
+#include <stdio.h> // dont forget to remove it
 # include "ft_printf.h"
 
 /* strategies */

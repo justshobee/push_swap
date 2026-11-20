@@ -1,48 +1,50 @@
-NAME    = push_swap.a
-CC      = cc
-LIBFT = libft/libft.a
-FT_PRINTFT = ft_printf/libftprintf.a
-CFLAGS  = -Wall -Wextra -Werror -I includes -I libft -I ft_printf
-AR = ar
-HEADER = includes/push_swap.h
-SRCS    = src/main.c \
-          src/parsing/parse_args.c src/parsing/parse_flags.c \
-          src/parsing/parse_validate.c src/parsing/parse_error.c \
-          src/stack/stack_node.c src/stack/stack_clear.c \
-          src/stack/stack_utils.c \
-          src/ops/core_swap_push.c src/ops/core_rotate.c \
-          src/ops/ops_swap.c src/ops/ops_push.c \
-          src/ops/ops_rotate.c src/ops/ops_rrotate.c \
-          src/metrics/disorder.c src/metrics/bench.c \
-          src/algos/sort_stack.c src/algos/simple_sort.c \
-          src/algos/medium_sort.c src/algos/complex_sort.c
+NAME      = push_swap
+CC        = cc
+CFLAGS    = -Wall -Wextra -Werror -I includes -I libft -I ft_printf
 
+LIBFT     = libft/libft.a
+FT_PRINTF = ft_printf/libftprintf.a
+HEADER    = includes/push_swap.h
 
-OBJS = $(SRCS:%.c=%.o)
+SRCS      = src/main.c \
+            src/parsing/parse_args.c src/parsing/parse_flags.c \
+            src/parsing/parse_validate.c src/parsing/parse_error.c \
+            src/stack/stack_node.c src/stack/stack_clear.c \
+            src/stack/stack_utils.c \
+            src/ops/core_swap_push.c src/ops/core_rotate.c \
+            src/ops/ops_swap.c src/ops/ops_push.c \
+            src/ops/ops_rotate.c src/ops/ops_rrotate.c \
+            src/metrics/disorder.c src/metrics/bench.c \
+            src/algos/sort_stack.c src/algos/simple_sort.c \
+            src/algos/medium_sort.c src/algos/complex_sort.c
 
+OBJS      = $(SRCS:src/%.c=obj/%.o)
 
-all:$(NAME)
+all: $(NAME)
 
-$(NAME):$(OBJS) $(LIBFT) $(FT_PRINTFT)
-	$(AR) crs $@ $^
+$(NAME): $(OBJS) $(LIBFT) $(FT_PRINTF)
+	$(CC) $(CFLAGS) $(OBJS) $(FT_PRINTF) $(LIBFT) -o $(NAME)
 
-%.o:%.c $(HEADER)
+obj/%.o: src/%.c $(HEADER)
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(LIBFT):
-	make -C libft
+	$(MAKE) -C libft
 
-$(FT_PRINTFT):
-	make -C ft_printf
+$(FT_PRINTF):
+	$(MAKE) -C ft_printf
 
 clean:
-	make -C libft clean
-	make -C ft_printf clean
-	rm -rf $(OBJS)
+	$(MAKE) -C libft clean
+	$(MAKE) -C ft_printf clean
+	rm -rf obj
 
 fclean: clean
-	make -C libft fclean
-	make -C ft_printf fclean
-	rm -rf $(NAME)
+	$(MAKE) -C libft fclean
+	$(MAKE) -C ft_printf fclean
+	rm -f $(NAME)
 
 re: fclean all
+
+.PHONY: all clean fclean re
