@@ -57,7 +57,6 @@ typedef struct s_state
 	int	rrb;
 	int	rrr;
 	int	total;
-	int	print;
 }	t_state;
 
 /* ---------- parsing ---------- */
@@ -90,7 +89,6 @@ void	rotate(t_stack *s);
 void	reverse_rotate(t_stack *s);
 
 /* ---------- the 11 operations ---------- */
-void	emit(t_state *state, char *name);
 void	sa(t_stack *s, t_state *state);
 void	sb(t_stack *s, t_state *state);
 void	ss(t_stack *a, t_stack *b, t_state *state);

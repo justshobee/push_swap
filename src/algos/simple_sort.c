@@ -14,4 +14,8 @@
 void    simple_sort(t_stack *a, t_stack *b, t_state *state)
 {
     ft_printf("Bubble sort\n");
+    if (b != NULL && a != NULL)
+    {
+        ft_printf("%p", state);
+    }
 }
