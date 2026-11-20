@@ -6,17 +6,60 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:19:00 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/20 16:05:53 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/20 19:52:18 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+int	find_pos(t_stack *a, int index)
+{
+	t_node	*tmp;
+	int		pos;
+
+	tmp = a->head;
+	pos = 1;
+	while (tmp)
+	{
+		if (tmp->index == index)
+			return (pos);
+		pos++;
+		tmp = tmp->next;
+	}
+	return (pos);
+}
+
+
+
+void	do_operation(t_stack *a, t_state *state, int pos)
+{
+	if (pos == 2)
+		sa(a, state);
+	else if (pos == a->size)
+		rra(a, state);
+	else
+	{
+		while (pos != 1)
+		{
+			ra(a, state);
+			pos--;
+		}
+	}
+}
+
 void    simple_sort(t_stack *a, t_stack *b, t_state *state)
 {
-    ft_printf("simple_sort\n");
-    if (b != NULL && a != NULL)
-    {
-        ft_printf("%p", state);
-    }
+	int	index;
+	int	pos;
+
+	index = 0;
+	while (a->size != 1)
+	{
+		pos = find_pos(a, index++);
+		if (pos != 1)
+			do_operation(a, state, pos);
+		pa(a, b, state);
+	}
+	while (b->size)
+		pb(a, b, state);
 }
