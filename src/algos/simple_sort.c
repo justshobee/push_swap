@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:19:00 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/20 19:52:18 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/21 10:40:34 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,16 +33,23 @@ int	find_pos(t_stack *a, int index)
 
 void	do_operation(t_stack *a, t_state *state, int pos)
 {
-	if (pos == 2)
-		sa(a, state);
-	else if (pos == a->size)
-		rra(a, state);
-	else
+	int	mid;
+
+	mid = a->size / 2;
+	if (pos <= mid)
 	{
-		while (pos != 1)
+		while (pos > 1)
 		{
 			ra(a, state);
 			pos--;
+		}
+	}
+	else if (pos > mid)
+	{
+		while (pos <= a->size)
+		{
+			rra(a, state);
+			pos++;
 		}
 	}
 }
@@ -53,7 +60,7 @@ void    simple_sort(t_stack *a, t_stack *b, t_state *state)
 	int	pos;
 
 	index = 0;
-	while (a->size != 1)
+	while (a->size > 1)
 	{
 		pos = find_pos(a, index++);
 		if (pos != 1)

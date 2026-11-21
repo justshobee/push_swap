@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:24:34 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/20 20:04:03 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/21 09:20:07 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,10 +84,10 @@ int	 main(int size, char **args)
 	finish_parsing(&a, &b, &strategy, &bench);
 	// ft_printf("\n");
 	// print_test(&a, strategy, bench);
-	// ft_printf("stack a : \n");
-	// print_stack(a);
-	// ft_printf("stack b : \n");
-	// print_stack(b);
+	ft_printf("stack a : \n");
+	print_stack(a);
+	ft_printf("stack b : \n");
+	print_stack(b);
 	ft_stack_clear(&a);
 	ft_stack_clear(&b);
 	return (0);
