@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:24:34 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/21 09:20:07 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/21 12:17:13 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,12 +53,9 @@ void	finish_parsing(t_stack *a, t_stack *b, int *strategy, int *bench)
 	}
 	else
 		sort_stack(a, b, *strategy, &state);
-	ft_printf("\n\n");
-	if (*bench)
-	print_bench(disorder, *strategy, &state, adp_choice);
 	compute_total(&state);
-	ft_printf("total : %d\n", state.total);
-
+	if (*bench)
+		print_bench(disorder, *strategy, &state, adp_choice);
 }
 
 int	 main(int size, char **args)
@@ -84,10 +81,10 @@ int	 main(int size, char **args)
 	finish_parsing(&a, &b, &strategy, &bench);
 	// ft_printf("\n");
 	// print_test(&a, strategy, bench);
-	ft_printf("stack a : \n");
-	print_stack(a);
-	ft_printf("stack b : \n");
-	print_stack(b);
+	// ft_printf("stack a : \n");
+	// print_stack(a);
+	// ft_printf("stack b : \n");
+	// print_stack(b);
 	ft_stack_clear(&a);
 	ft_stack_clear(&b);
 	return (0);
