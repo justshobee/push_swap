@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 13:49:27 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/20 15:59:08 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/21 12:39:22 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ typedef struct s_state
 }	t_state;
 
 /* ---------- parsing ---------- */
-void	parse_args(t_stack *a, int size, char **args, int *strategy,
+void	parse_args(t_stack *a, char **args, int *strategy,
 			int *bench);
 void	take_token(t_stack *s, char **list, int *strategy, int *bench);
 int		is_start_minus(char *s);

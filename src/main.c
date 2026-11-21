@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:24:34 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/21 12:17:13 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/21 12:36:51 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ int	 main(int size, char **args)
 	b.size = 0;
 	strategy = ADAPTIVE;
 	bench = 0;
-	parse_args(&a, size, args, &strategy, &bench);
+	parse_args(&a, args, &strategy, &bench);
 	if (a.size == 0)
 	return (0);
 	finish_parsing(&a, &b, &strategy, &bench);
