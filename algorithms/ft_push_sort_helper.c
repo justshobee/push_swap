@@ -6,7 +6,7 @@
 /*   By: midmhand <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 22:34:53 by midmhand          #+#    #+#             */
-/*   Updated: 2026/11/19 15:20:36 by midmhand         ###   ########.fr       */
+/*   Updated: 2026/11/22 15:57:13 by midmhand         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,4 +36,28 @@ int	ft_is_sorted(t_stack *st)
 		node = node->next;
 	}
 	return (1);
+}
+
+void	ft_assign_index(t_stack *st)
+{
+	t_intnode	*cur;
+	t_intnode	*other;
+	int			rank;
+
+	if (!st)
+		return ;
+	cur = st->head;
+	while (cur)
+	{
+		rank = 0;
+		other = st->head;
+		while (other)
+		{
+			if (other->num < cur->num)
+				rank++;
+			other = other->next;
+		}
+		cur->index = rank;
+		cur = cur->next;
+	}
 }

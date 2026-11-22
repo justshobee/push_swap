@@ -6,7 +6,7 @@
 /*   By: midmhand <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 15:50:25 by midmhand          #+#    #+#             */
-/*   Updated: 2026/11/19 15:39:10 by midmhand         ###   ########.fr       */
+/*   Updated: 2026/11/19 21:21:59 by midmhand         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ typedef struct s_intnode
 {
 	struct s_intnode	*next;
 	struct s_intnode	*prev;
+	int					index;
 	int					num;
 }	t_intnode;
 

@@ -6,7 +6,7 @@
 /*   By: midmhand <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 16:36:42 by midmhand          #+#    #+#             */
-/*   Updated: 2026/11/19 11:09:25 by midmhand         ###   ########.fr       */
+/*   Updated: 2026/11/20 16:11:25 by midmhand         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,8 +80,12 @@ t_op	*ft_push_selection_sort(t_stack *a, t_stack *b)
 	op = ft_op_init();
 	if (!op)
 		return (NULL);
+	if (ft_is_sorted(a))
+		return (op);
 	while (a->size > 0)
 	{
+		if (ft_is_sorted(a))
+			break ;
 		j = ft_min_pos(a);
 		if (j <= a->size / 2)
 			ft_roleft(a, j, &op->ra);
