@@ -16,7 +16,8 @@ SRCS      = \
             src/ops/ops_rotate.c src/ops/ops_rrotate.c \
             src/metrics/disorder.c src/metrics/bench.c \
             src/algos/sort_stack.c src/algos/simple_sort.c \
-            src/algos/medium_sort.c src/algos/complex_sort.c
+            src/algos/medium_sort.c src/algos/complex_sort.c \
+			src/algos/helpers.c
 
 OBJS      = $(SRCS:src/%.c=obj/%.o)
 
@@ -28,7 +29,7 @@ $(NAME): $(OBJS) $(LIBFT) $(FT_PRINTF)
 
 obj/%.o: src/%.c $(HEADER)
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@ -g
 
 $(LIBFT):
 	$(MAKE) -C libft

@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 13:49:27 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/21 12:39:22 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/23 14:46:31 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,6 +114,10 @@ void	sort_stack(t_stack *a, t_stack *b, int strategy, t_state *state);
 void	simple_sort(t_stack *a, t_stack *b, t_state *state);
 void	medium_sort(t_stack *a, t_stack *b, t_state *state);
 void	complex_sort(t_stack *a, t_stack *b, t_state *state);
+
+/* ---------- helpers in sorting ---------- */
+int	find_pos(t_stack *a, int index);
+// void	do_operation(t_stack *a, t_state *state, int pos);
 
 /* ---------- debug (remove before submitting) ---------- */
 void	print_stack(t_stack s);

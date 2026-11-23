@@ -6,26 +6,26 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:24:34 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/21 12:36:51 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/23 14:59:32 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void    print_stack(t_stack s)
-{
-    if (!s.head)
-    {
-        ft_printf("The stack is empty!!\n");
-        return ;
-    }
-    while (s.head)
-    {
-        ft_printf("|%p | %d | %p\n", s.head->prev, s.head->data, s.head->next);
-        s.head = s.head->next;
-    }
+// void    print_stack(t_stack s)
+// {
+//     if (!s.head)
+//     {
+//         ft_printf("The stack is empty!!\n");
+//         return ;
+//     }
+//     while (s.head)
+//     {
+//         ft_printf("|%p | %d | %p\n", s.head->prev, s.head->index, s.head->next);
+//         s.head = s.head->next;
+//     }
 
-}
+// }
 
 void    compute_total(t_state *state)
 {

@@ -6,49 +6,27 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:19:00 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/21 12:11:37 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/23 15:46:33 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	find_pos(t_stack *a, int index)
+void	bring_to_top_a(t_stack *a, t_state *state, int pos)
 {
-	t_node	*tmp;
-	int		pos;
+	int	steps;
 
-	tmp = a->head;
-	pos = 1;
-	while (tmp)
+	if ((pos - 1) <= (a->size - pos + 1))
 	{
-		if (tmp->index == index)
-			return (pos);
-		pos++;
-		tmp = tmp->next;
-	}
-	return (pos);
-}
-
-void	do_operation(t_stack *a, t_state *state, int pos)
-{
-	int	mid;
-
-	mid = a->size / 2;
-	if (pos <= mid)
-	{
-		while (pos > 1)
-		{
+		steps = pos - 1;
+		while (steps--)
 			ra(a, state);
-			pos--;
-		}
 	}
-	else if (pos > mid)
+	else
 	{
-		while (pos <= a->size)
-		{
+		steps = a->size - pos + 1;
+		while (steps--)
 			rra(a, state);
-			pos++;
-		}
 	}
 }
 
@@ -62,7 +40,7 @@ void    simple_sort(t_stack *a, t_stack *b, t_state *state)
 	{
 		pos = find_pos(a, index++);
 		if (pos != 1)
-			do_operation(a, state, pos);
+			bring_to_top_a(a, state, pos);
 		pb(a, b, state);
 	}
 	while (b->size)
