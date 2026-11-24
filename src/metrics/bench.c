@@ -6,15 +6,23 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:19:41 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/21 11:01:31 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/24 15:02:36 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+void	print_disorder(double disorder)
+{
+	int	x;
+
+	x = (int)(disorder * 10000 + 0.5);
+	ft_printf("[bench] disorder: %d.%d%d%%\n", x / 100, (x % 100) / 10, x % 10);
+}
+
 void	print_bench(double disorder, int strategy, t_state *st, int adp_choice)
 {
-	ft_printf("[bench] disorder: %d%%\n", (int)(disorder * 100));
+	print_disorder(disorder);
 	if (strategy == SIMPLE)
 		ft_printf("[bench] strategy: Simple / O(n^2)\n");
 	else if (strategy == MEDIUM)
