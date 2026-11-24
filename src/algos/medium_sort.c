@@ -6,44 +6,15 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:18:45 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/23 16:17:56 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/24 09:19:52 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_sqrt(int n)
+void	calc_chunk_range(int *start, int *end, int *chunk_index, int chunk_size)
 {
-	int	i;
-
-	i = 1;
-	while (i <= n / i)
-		i++;
-	return (i - 1);
-}
-
-void	bring_to_top_b(t_stack *b, t_state *state, int pos)
-{
-	int	steps;
-
-	if ((pos - 1) <= (b->size - pos + 1))
-	{
-		steps = pos - 1;
-		while (steps--)
-			rb(b, state);
-	}
-	else
-	{
-		steps = b->size - pos + 1;
-		while (steps--)
-			rrb(b, state);
-	}
-}
-
-
-void	calc_chunk_range(int *start, int *end,int *chunk_index, int chunk_size)
-{
-	*start = (*chunk_index)++ * chunk_size;
+	*start = ((*chunk_index)++) * chunk_size;
 	*end = *start + chunk_size - 1;
 }
 
@@ -67,7 +38,7 @@ void	transfer_to_a(t_stack *a, t_stack *b, t_state *state)
 	}
 }
 
-void    medium_sort(t_stack *a, t_stack *b, t_state *state)
+void	medium_sort(t_stack *a, t_stack *b, t_state *state)
 {
 	int	chunk_index;
 	int	chunk_size;
@@ -93,5 +64,5 @@ void    medium_sort(t_stack *a, t_stack *b, t_state *state)
 		if (index > end)
 			calc_chunk_range(&start, &end, &chunk_index, chunk_size);
 	}
-	transfer_to_a(a, b , state);
+	transfer_to_a(a, b, state);
 }
