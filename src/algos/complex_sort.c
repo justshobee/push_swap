@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:18:31 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/25 09:04:17 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/25 14:15:24 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	look_right_most_bit(t_stack *a, t_stack *b, t_state *state, int bit)
 		right_bit = a->head->index & (1 << bit);
 		if (right_bit == 0)
 			pb(a, b, state);
-		else if (i < size - 1)
+		else
 			ra(a, state);
 		i++;
 	}

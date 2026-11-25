@@ -6,13 +6,11 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:19:41 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/25 11:30:45 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/25 12:05:48 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-
 
 void	print_bench(double disorder, int strategy, t_state *st, int adp_choice)
 {
