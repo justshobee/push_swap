@@ -430,4 +430,4 @@ if [ "$FAIL" -gt 0 ]; then
     for l in "${FAILED_LABELS[@]}"; do echo "    - $l"; done
 fi
 echo
-echo "Results saved in: $OUT"
+echo "Results saved in: $OUT."
