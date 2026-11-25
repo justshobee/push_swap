@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:18:31 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/24 12:55:54 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/25 09:04:17 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ void	push_element_a(t_stack *a, t_stack *b, t_state *state)
 		pa(a, b, state);
 }
 
-void    complex_sort(t_stack *a, t_stack *b, t_state *state)
+void	complex_sort(t_stack *a, t_stack *b, t_state *state)
 {
 	int	i;
 	int	size;
