@@ -1,12 +1,11 @@
-NAME      = push_swap.a
+NAME      = push_swap
 CC        = cc
 CFLAGS    = -Wall -Wextra -Werror -I includes -I libft -I ft_printf
-
 LIBFT     = libft/libft.a
 FT_PRINTF = ft_printf/libftprintf.a
 HEADER    = includes/push_swap.h
 
-SRCS      = \
+SRCS      = src/main.c \
             src/parsing/parse_args.c src/parsing/parse_flags.c \
             src/parsing/parse_validate.c src/parsing/parse_error.c \
             src/stack/stack_node.c src/stack/stack_clear.c \
@@ -24,8 +23,7 @@ OBJS      = $(SRCS:src/%.c=obj/%.o)
 all: $(NAME)
 
 $(NAME): $(OBJS) $(LIBFT) $(FT_PRINTF)
-# 	$(CC) $(CFLAGS) $(OBJS) $(FT_PRINTF) $(LIBFT) -o $(NAME) -g
-	ar crs $(NAME) $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(FT_PRINTF) -o $(NAME)
 
 obj/%.o: src/%.c $(HEADER)
 	@mkdir -p $(dir $@)
@@ -50,3 +48,4 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
+.SECONDARY: $(OBJS)

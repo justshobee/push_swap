@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: mochoubi <marvin@42.fr>                    +#+  +:+       +#+         #
+#    By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/20 09:48:06 by mochoubi          #+#    #+#              #
-#    Updated: 2026/10/26 14:12:12 by mochoubi         ###   ########.fr        #
+#    Updated: 2026/11/25 11:07:49 by mochoubi         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,15 +29,16 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	ar crs $@ $^
 
-%.o:%.c libft.h 
+%.o:%.c libft.h
 	$(GWW) -c $< -o $@
 
-clean: 
+clean:
 	rm -f $(OBJ)
 
-fclean: clean 
+fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
 
 .PHONY: all clean fclean re
+.SECONDARY: $(OBJ)

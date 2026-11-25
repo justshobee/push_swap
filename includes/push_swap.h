@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 13:49:27 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/25 09:01:50 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/25 11:33:45 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@
 # include <stdlib.h>
 # include <limits.h>
 # include "libft.h"
-#include <stdio.h> // dont forget to remove it
 # include "ft_printf.h"
 
 /* strategies */
@@ -104,6 +103,10 @@ void	rrb(t_stack *s, t_state *state);
 void	rrr(t_stack *a, t_stack *b, t_state *state);
 
 /* ---------- metrics ---------- */
+void	put_stat(char *label, int value);
+void	print_disorder(double disorder);
+void	put_class(int kind);
+void	put_strategy(int strategy, int adp_choice);
 double	compute_disorder(t_stack *a);
 void	adaptive_choice(double disorder, int *adp_choice);
 void	print_bench(double disorder, int strategy, t_state *st,
@@ -121,8 +124,5 @@ int	find_pos(t_stack *a, int index);
 void	bring_to_top_a(t_stack *a, t_state *state, int pos);
 void	bring_to_top_b(t_stack *b, t_state *state, int pos);
 
-/* ---------- debug (remove before submitting) ---------- */
-void	print_stack(t_stack s);
-void	print_test(t_stack *a, int strategy, int bench);
 
 #endif
