@@ -6,17 +6,40 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:19:00 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/25 09:20:25 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/25 17:26:35 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void	bring_to_top_a(t_stack *a, t_state *state, int pos)
+{
+	int	steps;
+
+	if ((pos - 1) <= (a->size - pos + 1))
+	{
+		steps = pos - 1;
+		while (steps--)
+			ra(a, state);
+	}
+	else
+	{
+		steps = a->size - pos + 1;
+		while (steps--)
+			rra(a, state);
+	}
+}
 
 void	simple_sort(t_stack *a, t_stack *b, t_state *state)
 {
 	int	index;
 	int	pos;
 
+	if (a->size <= 3)
+	{
+		sort_three(a, state);
+		return ;
+	}
 	index = 0;
 	while (a->size > 1)
 	{

@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 13:49:27 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/25 11:33:45 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/25 17:27:01 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,8 +121,8 @@ void	complex_sort(t_stack *a, t_stack *b, t_state *state);
 /* ---------- helpers in sorting ---------- */
 int	ft_sqrt(int n);
 int	find_pos(t_stack *a, int index);
-void	bring_to_top_a(t_stack *a, t_state *state, int pos);
+void	transfer_to_a(t_stack *a, t_stack *b, t_state *state);
 void	bring_to_top_b(t_stack *b, t_state *state, int pos);
-
+void	sort_three(t_stack *a, t_state *st);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 09:06:25 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/25 10:39:52 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/25 17:21:54 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,21 +39,18 @@ int	find_pos(t_stack *a, int index)
 	return (pos);
 }
 
-void	bring_to_top_a(t_stack *a, t_state *state, int pos)
+void	transfer_to_a(t_stack *a, t_stack *b, t_state *state)
 {
-	int	steps;
+	int	pos;
+	int	index;
 
-	if ((pos - 1) <= (a->size - pos + 1))
+	index = b->size - 1;
+	while (b->size)
 	{
-		steps = pos - 1;
-		while (steps--)
-			ra(a, state);
-	}
-	else
-	{
-		steps = a->size - pos + 1;
-		while (steps--)
-			rra(a, state);
+		pos = find_pos(b, index--);
+		if (pos != 1)
+			bring_to_top_b(b, state, pos);
+		pa(a, b, state);
 	}
 }
 

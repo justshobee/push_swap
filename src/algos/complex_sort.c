@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:18:31 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/25 14:15:24 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/25 17:26:41 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,11 @@ void	complex_sort(t_stack *a, t_stack *b, t_state *state)
 	int	i;
 	int	size;
 
+	if (a->size <= 3)
+	{
+		sort_three(a, state);
+		return ;
+	}
 	i = 0;
 	size = calc_n_bits(a->size - 1);
 	while (i < size)

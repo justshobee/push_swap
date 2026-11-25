@@ -16,14 +16,14 @@ SRCS      = src/main.c \
             src/metrics/disorder.c src/metrics/bench.c \
             src/algos/sort_stack.c src/algos/simple_sort.c \
             src/algos/medium_sort.c src/algos/complex_sort.c \
-			src/algos/helpers.c
+			src/algos/helpers.c src/metrics/helpers.c src/algos/sort_three.c
 
 OBJS      = $(SRCS:src/%.c=obj/%.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS) $(LIBFT) $(FT_PRINTF)
-	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(FT_PRINTF) -o $(NAME)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(FT_PRINTF) -o $(NAME) -g
 
 obj/%.o: src/%.c $(HEADER)
 	@mkdir -p $(dir $@)
