@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:19:00 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/25 17:26:35 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/25 17:37:09 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,9 @@ void	simple_sort(t_stack *a, t_stack *b, t_state *state)
 	int	index;
 	int	pos;
 
-	if (a->size <= 3)
+	if (a->size <= 5)
 	{
-		sort_three(a, state);
+		sort_small(a, b, state);
 		return ;
 	}
 	index = 0;

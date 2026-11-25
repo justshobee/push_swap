@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:18:45 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/25 17:25:22 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/25 17:37:16 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,9 +53,9 @@ void	medium_sort(t_stack *a, t_stack *b, t_state *state)
 {
 	int	chunk_size;
 
-	if (a->size <= 3)
+	if (a->size <= 5)
 	{
-		sort_three(a, state);
+		sort_small(a, b, state);
 		return ;
 	}
 	chunk_size = (a->size + ft_sqrt(a->size) - 1) / ft_sqrt(a->size);
