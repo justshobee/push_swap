@@ -6,15 +6,15 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:18:45 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/24 09:19:52 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/25 09:23:25 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	calc_chunk_range(int *start, int *end, int *chunk_index, int chunk_size)
+void	calc_chunk_range(int *start, int *end, int chunk_size)
 {
-	*start = ((*chunk_index)++) * chunk_size;
+	*start = *end + 1;
 	*end = *start + chunk_size - 1;
 }
 
@@ -40,16 +40,15 @@ void	transfer_to_a(t_stack *a, t_stack *b, t_state *state)
 
 void	medium_sort(t_stack *a, t_stack *b, t_state *state)
 {
-	int	chunk_index;
 	int	chunk_size;
 	int	index;
 	int	start;
 	int	end;
 
-	chunk_index = 0;
 	chunk_size = (a->size + ft_sqrt(a->size) - 1) / ft_sqrt(a->size);
 	index = 0;
-	calc_chunk_range(&start, &end, &chunk_index, chunk_size);
+	end = -1;
+	calc_chunk_range(&start, &end, chunk_size);
 	while (a->size)
 	{
 		if (check_index(a->head->index, start, end))
@@ -62,7 +61,7 @@ void	medium_sort(t_stack *a, t_stack *b, t_state *state)
 		else
 			ra(a, state);
 		if (index > end)
-			calc_chunk_range(&start, &end, &chunk_index, chunk_size);
+			calc_chunk_range(&start, &end, chunk_size);
 	}
 	transfer_to_a(a, b, state);
 }
