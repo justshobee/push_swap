@@ -2,7 +2,7 @@ NAME       = push_swap
 BONUS_NAME = checker
 CC         = cc
 CFLAGS     = -Wall -Wextra -Werror -I includes -I libft -I ft_printf
-CFLAGS_BON = $(CFLAGS)
+CFLAGS_BON = $(CFLAGS) -I bonus -I bonus/get_next_line
 
 LIBFT      = libft/libft.a
 FT_PRINTF  = ft_printf/libftprintf.a
