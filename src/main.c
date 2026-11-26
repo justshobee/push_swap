@@ -6,25 +6,25 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:24:34 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/25 14:16:53 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/26 13:06:42 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-// void	print_stack(t_stack s)
-// {
-// 	if (!s.head)
-// 	{
-// 		ft_printf("The stack is empty!!\n");
-// 		return ;
-// 	}
-// 	while (s.head)
-// 	{
-// 		ft_printf("|%p | %d | %p\n", s.head->prev, s.head->index, s.head->next);
-// 		s.head = s.head->next;
-// 	}
-// }
+void	print_stack(t_stack s)
+{
+	if (!s.head)
+	{
+		ft_printf("The stack is empty!!\n");
+		return ;
+	}
+	while (s.head)
+	{
+		ft_printf("|%p | %d | %p\n", s.head->prev, s.head->index, s.head->next);
+		s.head = s.head->next;
+	}
+}
 
 void	compute_total(t_state *state)
 {
@@ -74,10 +74,10 @@ int	main(int size, char **args)
 	if (a.size == 0)
 		return (0);
 	finish_parsing(&a, &b, &strategy, &bench);
-	// ft_printf("stack a : \n");
-	// print_stack(a);
-	// ft_printf("stack b : \n");
-	// print_stack(b);
+	ft_printf("stack a : \n");
+	print_stack(a);
+	ft_printf("stack b : \n");
+	print_stack(b);
 	ft_stack_clear(&a);
 	ft_stack_clear(&b);
 	return (0);

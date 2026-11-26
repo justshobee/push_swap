@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:21:56 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/21 12:38:53 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/26 11:41:00 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,11 +65,11 @@ int	ft_atoi_safe(char *s, int *out)
 	while (ft_isdigit(s[i]))
 	{
 		if (check_overflow(res, s[i] - '0', sign))
-			return (1);
+			return (0);
 		res = res * 10 + (s[i++] - '0');
 	}
 	*out = res * sign;
-	return (0);
+	return (1);
 }
 
 int	has_duplicates(t_stack *s)

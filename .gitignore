@@ -1,7 +1,11 @@
 *.out
 *.txt
 obj/
+libft/*.o
+ft_printf/obj/
 *.a
-checker_linux
+checker*
 push_swap
 *.gitignore
+traces/
+exec_push_swap

@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:21:24 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/21 12:37:37 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/26 11:41:11 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	take_token(t_stack *s, char **list, int *strategy, int *bench)
 		}
 		else if (is_valid_int(list[i]))
 		{
-			if (ft_atoi_safe(list[i], &val) == 1 || !ft_check_node_new(s, val))
+			if (ft_atoi_safe(list[i], &val) == 0 || !ft_check_node_new(s, val))
 				exit_error(s, list);
 		}
 		else
