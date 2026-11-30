@@ -4,7 +4,8 @@ obj/
 libft/*.o
 ft_printf/obj/
 *.a
-checker*
+checker
+checker_linux
 push_swap
 *.gitignore
 traces/

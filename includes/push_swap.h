@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 13:49:27 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/26 13:07:46 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/30 09:13:25 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ void	ft_stack_clear(t_stack *s);
 int		is_sorted(t_stack *a);
 void	assign_indeces(t_stack *a);
 
-/* ---------- core operations (no counting, no printing) ---------- */
+/* ---------- core operations ---------- */
 void	swap(t_stack *s);
 void	push(t_stack *src, t_stack *dst);
 void	rotate(t_stack *s);
