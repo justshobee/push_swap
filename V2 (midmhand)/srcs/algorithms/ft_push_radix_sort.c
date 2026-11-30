@@ -6,7 +6,7 @@
 /*   By: midmhand <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 20:09:17 by midmhand          #+#    #+#             */
-/*   Updated: 2026/11/29 17:28:43 by midmhand         ###   ########.fr       */
+/*   Updated: 2026/11/30 12:45:12 by midmhand         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static void	ft_radix_pass(t_stack *a, t_stack *b, int exp, t_op *op)
 	{
 		if (a->size == 2)
 		{
-			ft_swap_last_two(a);
+			ft_swap_last_two(a, &op->ra);
 			break ;
 		}
 		ft_radix_step(a, b, exp, op);

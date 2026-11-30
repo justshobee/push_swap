@@ -6,7 +6,7 @@
 /*   By: midmhand <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:11:08 by midmhand          #+#    #+#             */
-/*   Updated: 2026/11/29 15:27:31 by midmhand         ###   ########.fr       */
+/*   Updated: 2026/11/30 12:44:29 by midmhand         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 t_op	*ft_op_init(void);
 int		ft_is_sorted(t_stack *st);
 void	ft_assign_index(t_stack *st);
-void	ft_swap_last_two(t_stack *st);
+void	ft_swap_last_two(t_stack *st, int *op);
 
 // push chunk sort herlper
 void	ft_pull_back(t_stack *a, t_stack *b, t_op *op);

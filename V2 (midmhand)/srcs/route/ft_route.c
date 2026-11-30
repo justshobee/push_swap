@@ -6,7 +6,7 @@
 /*   By: midmhand <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 17:35:55 by midmhand          #+#    #+#             */
-/*   Updated: 2026/11/29 19:39:03 by midmhand         ###   ########.fr       */
+/*   Updated: 2026/11/30 09:44:47 by midmhand         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ void	ft_route(t_stack *a, t_stack *b, t_sortopt *arg)
 		if (arg->srt_type == MEDIUM)
 			oprtns = ft_push_chunk_sort(a, b);
 		if (arg->srt_type == COMPLEX)
-			oprtns = ft_push_selection_sort(a, b);
+			oprtns = ft_push_radix_sort(a, b);
 		if (arg->srt_type == ADAPTIVE)
 			ft_route_adaptive(a, b, arg, &oprtns);
 	}

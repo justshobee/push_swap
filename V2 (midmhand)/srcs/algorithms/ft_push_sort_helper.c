@@ -6,7 +6,7 @@
 /*   By: midmhand <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 22:34:53 by midmhand          #+#    #+#             */
-/*   Updated: 2026/11/29 15:22:35 by midmhand         ###   ########.fr       */
+/*   Updated: 2026/11/30 12:44:19 by midmhand         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,11 +62,14 @@ void	ft_assign_index(t_stack *st)
 	}
 }
 
-void	ft_swap_last_two(t_stack *st)
+void	ft_swap_last_two(t_stack *st, int *op)
 {
 	if (!st || st->size < 2)
 		return ;
 	if (st->head->num > st->head->next->num)
+	{
 		ft_ra(st, 0);
+		*op += 1;
+	}
 	return ;
 }
