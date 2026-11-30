@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:30:48 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/25 11:31:13 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/30 13:10:11 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,11 @@ void	print_disorder(double disorder)
 {
 	int	x;
 
+	if (disorder == 0.00)
+	{
+			ft_putstr_fd("[bench] disorder: 0.00%\n", 2);
+			return ;
+	}
 	x = (int)(disorder * 10000 + 0.5);
 	ft_putstr_fd("[bench] disorder: ", 2);
 	ft_putnbr_fd(x / 100, 2);

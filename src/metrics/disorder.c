@@ -6,7 +6,7 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:20:03 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/21 12:30:02 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/30 13:12:26 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ double	compute_disorder(t_stack *a)
 	double	disorder;
 	int		mistakes;
 
+	if (a->size < 2)
+		return (0);
 	curr = a->head;
 	mistakes = 0;
 	while (curr)
