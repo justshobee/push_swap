@@ -6,59 +6,50 @@
 /*   By: mochoubi <mochoubi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 08:18:45 by mochoubi          #+#    #+#             */
-/*   Updated: 2026/11/25 17:37:16 by mochoubi         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:17:54 by mochoubi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	calc_chunk_range(int *start, int *end, int chunk_size, int init)
+int	ft_chunk_size(int n)
 {
-	if (init)
-		*end = -1;
-	*start = *end + 1;
-	*end = *start + chunk_size - 1;
+	int	chunks;
+
+	chunks = ft_sqrt(n) / 2;
+	if (chunks < 1)
+		chunks = 1;
+	return (n / chunks);
 }
 
-int	check_index(int index, int start, int end)
+void	ft_push_chunks(t_stack *a, t_stack *b, t_state *state, int size)
 {
-	return (index >= start && index <= end);
-}
+	int	pushed;
+	int	valid;
 
-void	push_chunks(t_stack *a, t_stack *b, t_state *state, int chunk_size)
-{
-	int	index;
-	int	start;
-	int	end;
-
-	index = 0;
-	calc_chunk_range(&start, &end, chunk_size, 1);
-	while (a->size)
+	pushed = 0;
+	while (a->size > 0)
 	{
-		if (check_index(a->head->index, start, end))
+		if (a->head->index < pushed + size)
 		{
+			valid = a->head->index < pushed;
 			pb(a, b, state);
-			if (b->head->index < (start + (chunk_size / 2)))
+			if (valid && b->size > 1)
 				rb(b, state);
-			index++;
+			pushed++;
 		}
 		else
 			ra(a, state);
-		if (index > end)
-			calc_chunk_range(&start, &end, chunk_size, 0);
 	}
 }
 
 void	medium_sort(t_stack *a, t_stack *b, t_state *state)
 {
-	int	chunk_size;
-
 	if (a->size <= 5)
 	{
 		sort_small(a, b, state);
 		return ;
 	}
-	chunk_size = (a->size + ft_sqrt(a->size) - 1) / ft_sqrt(a->size);
-	push_chunks(a, b, state, chunk_size);
+	ft_push_chunks(a, b, state, ft_chunk_size(a->size));
 	transfer_to_a(a, b, state);
 }
