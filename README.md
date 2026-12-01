@@ -36,8 +36,6 @@ A bonus program, `checker`, reads a list of operations on its standard input, re
 - **Rank normalization:** before sorting, every value gets an `index` equal to the number of values smaller than it (0 to n-1). The algorithms work on this index, so negative numbers and large gaps do not matter.
 - **Small inputs:** for 2 and 3 numbers, a hard-coded routine is used (`sa` for two numbers, `sort_three` for three). It costs a constant number of operations and does not change the class of any algorithm.
 
-<!-- TODO: if you also hard-coded 4 and 5 numbers, say so in the line above. -->
-
 ## Instructions
 
 ### Compilation
@@ -181,7 +179,6 @@ which is minimized at k = √n, where both main terms equal n√n, so the cost i
 
 The bound is a worst case that proves the class; the measured counts are much lower.
 
-<!-- TODO: if you implemented optimizations (rra in phase 1, a sliding window, rb to sink small values, rr/rrr merging, a tuned chunk count), describe them here and keep only what is true. -->
 
 ### Complex: radix sort (LSD), O(n log n)
 
