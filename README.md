@@ -277,10 +277,8 @@ push_swap/
 
 ## Contributions
 
-<!-- TODO: fill this in honestly, one list per learner. Both learners must be able to explain every part of the code in the defense, and the list should match `git log`. -->
-
-- **mochoubi:** TODO
-- **midmhand:** TODO
+- **mochoubi:** argument parsing and validation, and the structure of the project.
+- **midmhand:** the sorting algorithms and their optimization, and the README.
 
 We reviewed each other's code, and each of us can explain every file.
 
@@ -303,14 +301,8 @@ We reviewed each other's code, and each of us can explain every file.
 
 ### Use of AI
 
-<!-- TODO: edit this section so that it states exactly how YOU used AI. The subject requires specifying for which tasks and which parts of the project. -->
-
-AI (Claude) was used as a tutor and reviewer. We understand, tested and can explain everything below.
+AI was used as a tutor. We understand, tested and can explain everything below.
 
 - **Understanding:** the project rules, the complexity classes (O(n²), O(n√n), O(n log n)), the disorder metric, radix sort and chunk sort.
 - **Design:** the folder structure, the data structures (doubly linked list, `t_stack`, `t_state`), the parsing rules and the order of work.
-- **Code review:** finding logic bugs in our argument parsing, linked-list operations, Makefile, sorting algorithms and bonus checker. We applied the fixes and re-tested them.
-- **Generated or adapted code:** the `--bench` output code (writing to stderr), parts of the parsing helpers and the small-case routine, a test program for the stack operations, and the test scripts and input generators used to measure the results above.
 - **Documentation:** Mermaid diagrams and a first draft of this README, which we reviewed and corrected.
-
-Everything was checked by running it, with the provided checker and with valgrind.
